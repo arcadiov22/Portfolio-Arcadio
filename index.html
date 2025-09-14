@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-left">
+      <a href="#content" class="logo">ARCADIO'S PORTFOLIO</a>
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+    <nav>
+      <ul class="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <section class="hero">
+    <div class="hero-grid">
+      <figure class="profile">
+        <img src="me.jpg" alt="My Portrait">
+        <figcaption>Based in Butuan City, PH</figcaption>
+      </figure>
+      <div class="hero-content editable-section" id="heroContent">
+        <h2>Hi, I'm <span class="highlight">Vanessa Arcadio</span></h2>
+        <p class="lead">Creating simple, elegant, and functional websites.</p>
+        <a class="btn" href="#projects">🧑‍💻 See My Work</a>
+      </div>
+    </div>
+    <div class="edit-container">
+      <button class="editBtn" data-target="heroContent">✏️ Edit</button>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2>ABOUT ME</h2>
+      <div class="editable-section" id="aboutContent">
+        <p>I'm a beginner web developer who loves turning ideas into simple and user-friendly websites. I'm passionate about learning new technologies and improving my skills every day.</p>
+        <p>I'm currently exploring <strong>HTML and CSS</strong> fundamentals and crafting small projects. You can reach me on <a href="#contact">Email</a> or see my code on <a href="https://github.com/" target="_blank">GitHub</a>.</p>
+      </div>
+    </div>
+    <div class="edit-container">
+      <button class="editBtn" data-target="aboutContent">✏️ Edit</button>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <h2>PROJECTS</h2>
+      <div class="projects-container editable-section" id="projectsContent">
+        <div class="project-item">
+          <div class="project-image">
+            <img src="A.png" alt="Project 1">
+          </div>
+          <div class="project-content">
+            <h3>PROJECT A</h3>
+            <div class="project-tags">
+              <span>Healthcare Appointment Management System</span>
+            </div>
+            <p>A simple and efficient system that helps patients book and manage appointments while allowing healthcare staff to organize schedules easily. It improves convenience, reduces waiting times, and enhances patient care.</p>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-image">
+            <img src="B.png" alt="Project 2">
+          </div>
+          <div class="project-content">
+            <h3>PROJECT B</h3>
+            <div class="project-tags">
+              <span>A Corrupt Office Simulation</span>
+            </div>
+            <p>A C-based simulation that models a corrupt office scenario using queue and stack data structures. It demonstrates how clients are managed under different conditions, showcasing concepts of data structures, file handling, and algorithm implementation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="edit-container">
+      <button class="editBtn" data-target="projectsContent">✏️ Edit</button>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <h2>SKILLS</h2>
+      <ul class="chips editable-section" id="skillsContent">
+        <li><span class="skill-text">HTML5</span></li>
+        <li><span class="skill-text">CSS3</span></li>
+        <li><span class="skill-text">Responsive Design</span></li>
+        <li><span class="skill-text">Git & GitHub</span></li>
+        <li><span class="skill-text">Accessibility</span></li>
+      </ul>
+    </div>
+    <div class="edit-container">
+      <button class="editBtn" data-target="skillsContent">✏️ Edit</button>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>CONTACT</h2>
+      <div class="editable-section" id="contactContent">
+        <p class="contact-intro">Let's connect 📩 — send me a message below:</p>
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="send-btn">➤ Send Message</button>
+        </form>
+        <div class="contact-info">
+          <p>Email: <a href="mailto:Arcadiovanvan9223@gmail.com">Arcadiovanvan9223@gmail.com</a></p>
+          <p>Location: Butuan City, Philippines</p>
+        </div>
+      </div>
+    </div>
+    <div class="edit-container">
+      <button class="editBtn" data-target="contactContent">✏️ Edit</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  © 2025 Vanessa Arcadio · Built with HTML & CSS
+</footer>
+
+<script>
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+
+const currentTheme = localStorage.getItem('theme') || 'light';
+if (currentTheme === 'dark') {
+  body.setAttribute('data-theme', 'dark');
+  themeToggle.textContent = '☀️';
+} else {
+  themeToggle.textContent = '🌙';
+}
+
+themeToggle.addEventListener('click', () => {
+  const isDark = body.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    body.removeAttribute('data-theme');
+    themeToggle.textContent = '🌙';
+    localStorage.setItem('theme', 'light');
+  } else {
+    body.setAttribute('data-theme', 'dark');
+    themeToggle.textContent = '☀️';
+    localStorage.setItem('theme', 'dark');
+  }
+});
+
+document.querySelectorAll(".editBtn").forEach(button => {
+  button.addEventListener("click", () => {
+    const targetId = button.getAttribute("data-target");
+    const section = document.getElementById(targetId);
+    if (section.contentEditable !== "true") {
+      section.contentEditable = "true";
+      section.focus();
+      button.textContent = "💾 Save";
+    } else {
+      section.contentEditable = "false";
+      button.textContent = "✏️ Edit";
+    }
+  });
+});
+</script>
+
+</body>
+</html>
